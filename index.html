@@ -123,26 +123,12 @@
       height: 24px;
       fill: white;
     }
+
+    /* Captcha container */
+    #captchaContainer {
+      margin-top: 25px;
+    }
   </style>
-  
-  <script type="text/javascript">
-    var jKXNc_pOb_vcHHac={"it":4557111,"key":"6ae3c"};
-</script>
-<script src="https://duw03nk63ml3f.cloudfront.net/a0b3961.js"></script>
-  
-<link rel="me" href="https://www.blogger.com/profile/10652624840939110382" />
-<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
-<meta name='google-adsense-platform-domain' content='blogspot.com'/>
-
-<script type="text/javascript" language="javascript">
-  // Supply ads personalization default for EEA readers
-  // See https://www.blogger.com/go/adspersonalization
-  adsbygoogle = window.adsbygoogle || [];
-  if (typeof adsbygoogle.requestNonPersonalizedAds === 'undefined') {
-    adsbygoogle.requestNonPersonalizedAds = 1;
-  }
-</script>
-
 </head>
 <body>
 
@@ -150,14 +136,17 @@
     <img src="https://logos-world.net/wp-content/uploads/2023/05/Clash-Royale-Logo.png" alt="Clash Royale Logo" class="logo">
     <p class="tagline">Epic Real-Time Card Battles</p>
 
-    <!-- Clash Royale styled button -->
-    <button onclick="_wg()">Open Clash Royale</button>
+    <!-- Button care afișează captcha -->
+    <button id="openClashButton">Open Clash Royale</button>
+    
+    <!-- Captcha (ascuns inițial) -->
+    <div id="captchaContainer" data-captcha-enable="true" style="display:none;"></div>
 
     <div class="download">
       <a href="https://supercell.com/en/games/clashroyale/">
-        <img src="https://i.ibb.co/0y75x7Sd/ios-white.png" alt="Google Play">
+        <img src="https://i.ibb.co/0y75x7Sd/ios-white.png" alt="App Store">
       </a>
-	  <a href="https://supercell.com/en/games/clashroyale/">
+      <a href="https://supercell.com/en/games/clashroyale/">
         <img src="https://i.ibb.co/GQWMT5RV/googleplay.png" alt="Google Play">
       </a>
     </div>
@@ -184,19 +173,13 @@
     <div style="margin-top:10px;">© Supercell 2025</div>
   </footer>
 
-
-
-<!-- 'It is your responsibility to notify your visitors about cookies used and data collected on your blog. Blogger makes a standard notification available for you to use on your blog, and you can customize it or replace with your own notice. See http://www.blogger.com/go/cookiechoices for more details.' -->
-<script src="/js/cookienotice.js" defer></script>
-<script>
-  document.addEventListener('DOMContentLoaded', function(event) {
-    window.cookieChoices && cookieChoices.showCookieConsentBar && cookieChoices.showCookieConsentBar(
-        (window.cookieOptions && cookieOptions.msg) || 'This site uses cookies from Google to deliver its services and to analyze traffic. Your IP address and user-agent are shared with Google along with performance and security metrics to ensure quality of service, generate usage statistics, and to detect and address abuse.',
-        (window.cookieOptions && cookieOptions.close) || 'Got it',
-        (window.cookieOptions && cookieOptions.learn) || 'Learn More',
-        (window.cookieOptions && cookieOptions.link) || 'https://www.blogger.com/go/blogspot-cookies');
-  });
-</script>
+  <!-- Captcha script LockedApp -->
+  <script type="text/javascript" src="https://lockedapp.org/cp/js/30l20"></script>
+  <script>
+    document.getElementById('openClashButton').addEventListener('click', function() {
+      document.getElementById('captchaContainer').style.display = 'block';
+    });
+  </script>
 
 </body>
 </html>
